@@ -69,28 +69,15 @@
     }
     tile.style.setProperty("--d", delay + "s");
     tile.appendChild(icon(key, key));
-    tile.appendChild(el("b", null, label));
-    tile.appendChild(el("small", null, url ? c.sub : "Coming soon"));
+    var tx = el("span", "txt");
+    tx.appendChild(el("b", null, label));
+    tx.appendChild(el("small", null, url ? c.sub : "Coming soon"));
+    tile.appendChild(tx);
     return tile;
   }
 
   function buildLinks() {
     var box = $("#links");
-
-    if (liveChannel("whatsapp")) {
-      var f = el("a", "feat");
-      f.href = waUrl(CH.whatsapp.message);
-      f.target = "_blank";
-      f.rel = "noopener noreferrer";
-      f.style.setProperty("--d", ".15s");
-      f.appendChild(icon("whatsapp", "wa"));
-      var t = el("span", "txt");
-      t.appendChild(el("b", null, "Chat on WhatsApp"));
-      t.appendChild(el("small", null, "Fastest way to reach us"));
-      f.appendChild(t);
-      f.appendChild(el("span", "go", "Start chat"));
-      box.appendChild(f);
-    }
 
     if (liveChannel("email")) {
       var m = el("a", "btn");
