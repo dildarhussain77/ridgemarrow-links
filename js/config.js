@@ -23,7 +23,8 @@ window.SITE = Object.freeze({
     },
     email: {
       enabled: true,
-      address: "dildarhussain876543@gmail.com",
+      // address: "dildarhussain876543@gmail.com",
+      address: "alibhutto67890@gmail.com",
       subject: "Project Inquiry"
     },
     facebook: {
