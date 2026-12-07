@@ -29,6 +29,12 @@
     <div class="type"><b id="typed"></b><span class="cursor"></span></div>
   </header>
 
+  <div class="tabs" role="tablist" aria-label="Sections">
+    <button class="tab on" id="tab-services" role="tab" aria-selected="true" aria-controls="panel-services" type="button">Services</button>
+    <button class="tab" id="tab-live" role="tab" aria-selected="false" aria-controls="panel-live" tabindex="-1" type="button">Live Projects</button>
+  </div>
+
+  <div id="panel-services" role="tabpanel" aria-labelledby="tab-services">
   <div class="stats" id="stats"></div>
 
   <div class="sec reveal">What we build</div>
@@ -46,6 +52,11 @@
     <textarea id="msg" rows="2" placeholder="Short idea (optional)" maxlength="300" aria-label="Short idea"></textarea>
     <button class="send" id="send" type="button">Send on WhatsApp &rarr;</button>
   </section>
+  </div>
+
+  <div id="panel-live" role="tabpanel" aria-labelledby="tab-live" hidden>
+    <div class="projects" id="projects"></div>
+  </div>
 
   <div class="sec reveal">Connect with us</div>
   <nav class="links" id="links" aria-label="Contact links"></nav>

@@ -113,12 +113,55 @@
   $("#barq").addEventListener("click", function (e) {
     e.preventDefault();
     this.blur();
+    showTab($("#tab-services"));
     $("#start").scrollIntoView({ behavior: "smooth", block: "center" });
   });
   /* release focus/pressed state after a tap so neither button stays "selected" while scrolling */
   barWa.addEventListener("click", function () {
     var a = this;
     setTimeout(function () { a.blur(); }, 0);
+  });
+
+  /* ---------- tabs ---------- */
+  var tabs = Array.from(document.querySelectorAll(".tab"));
+  function showTab(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      $("#" + t.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { showTab(t); });
+    t.addEventListener("keydown", function (e) {
+      var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+      if (!k) return;
+      var n = tabs[(i + k + tabs.length) % tabs.length];
+      showTab(n); n.focus();
+    });
+  });
+
+  /* ---------- live projects ---------- */
+  (S.projects || []).forEach(function (p, i) {
+    var url = safeUrl(p.url);
+    if (!url) return;
+    var a = el("a", "btn proj");
+    a.href = url; a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.style.setProperty("--d", (i * 0.06) + "s");
+    a.appendChild(icon("app", "website"));
+    var tx = el("span", "txt");
+    tx.appendChild(el("b", null, p.name));
+    var sm = el("small", null, " " + new URL(url).hostname + " · " + p.text);
+    sm.insertBefore(el("span", "live"), sm.firstChild);
+    tx.appendChild(sm);
+    a.appendChild(tx);
+    if (p.tag) a.appendChild(el("span", "tag2", p.tag));
+    var arr = el("span", "arr");
+    arr.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS.arrow + "</svg>";
+    a.appendChild(arr);
+    $("#projects").appendChild(a);
   });
 
   /* ---------- stats / services / steps / chips ---------- */

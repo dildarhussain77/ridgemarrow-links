@@ -49,6 +49,13 @@ window.SITE = Object.freeze({
     }
   },
 
+  /* ---------- Live projects (Live Projects tab) ----------
+   * Naya project add karne k liye bas ek line copy karein:
+   * { name, text, url (https), tag } */
+  projects: [
+    { name: "Hisabbay", text: "Live web app built by Ridgemarrow", url: "https://hisabbay.pages.dev/", tag: "Web App" }
+  ],
+
   /* ---------- Typing effect ---------- */
   typing: [
     "Websites that convert",
