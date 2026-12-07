@@ -112,7 +112,13 @@
   }
   $("#barq").addEventListener("click", function (e) {
     e.preventDefault();
+    this.blur();
     $("#start").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  /* release focus/pressed state after a tap so neither button stays "selected" while scrolling */
+  barWa.addEventListener("click", function () {
+    var a = this;
+    setTimeout(function () { a.blur(); }, 0);
   });
 
   /* ---------- stats / services / steps / chips ---------- */
