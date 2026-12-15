@@ -34,8 +34,8 @@ window.SITE = Object.freeze({
     },
     instagram: {
       enabled: true,
-      url: "https://www.instagram.com/ridgemarrow_/",
-      sub: "@ridgemarrow_"
+      url: "https://www.instagram.com/ridge_marrow/",
+      sub: "@ridge_marrow"
     },
     website: {
       enabled: false, // touch k waqt enable karna: true
